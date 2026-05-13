@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date as Date
 
 from pydantic import BaseModel
 
@@ -6,7 +6,7 @@ from app.schemas.exercise_set import ExerciseSetOut
 
 
 class WorkoutSessionBase(BaseModel):
-    date: date
+    date: Date
     duration_minutes: int | None = None
     notes: str | None = None
 
@@ -16,7 +16,7 @@ class WorkoutSessionCreate(WorkoutSessionBase):
 
 
 class WorkoutSessionUpdate(BaseModel):
-    date: date | None = None
+    date: Date | None = None
     duration_minutes: int | None = None
     notes: str | None = None
 

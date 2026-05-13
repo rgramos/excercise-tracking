@@ -1,10 +1,10 @@
-from datetime import date
+from datetime import date as Date
 
 from pydantic import BaseModel
 
 
 class BodyMeasurementBase(BaseModel):
-    date: date
+    date: Date
     weight_kg: float | None = None
     body_fat_pct: float | None = None
     chest_cm: float | None = None
@@ -21,7 +21,7 @@ class BodyMeasurementCreate(BodyMeasurementBase):
 
 
 class BodyMeasurementUpdate(BaseModel):
-    date: date | None = None
+    date: Date | None = None
     weight_kg: float | None = None
     body_fat_pct: float | None = None
     chest_cm: float | None = None
